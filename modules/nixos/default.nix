@@ -7,5 +7,6 @@ in
     (mod "graphics")
     (mod "memory")
     (mod "networking")
+    (mod "thinkfan")
   ];
 }
