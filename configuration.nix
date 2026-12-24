@@ -1,4 +1,4 @@
-{config, lib, pkgs, ...}: {
+{config, pkgs, ...}: {
 	imports = [
 		./hardware-configuration.nix 
 		./modules/nixos
@@ -58,32 +58,6 @@
 		size = 16 * 1024;
 	}];
 
-	hardware.graphics = {
-		enable = true;
-		enable32Bit = true;
-		extraPackages = with pkgs; [
-			intel-media-driver
-    		intel-vaapi-driver
-    		libvdpau-va-gl
-		];
-	};
-	services.xserver.videoDrivers = [ "nvidia" ];
-	hardware.nvidia = {
-		modesetting.enable = true;
-		powerManagement.enable = true;
-		powerManagement.finegrained = true;
-		open = false;
-		nvidiaSettings = true;
-		prime = {
-			offload = {
-				enable = true;
-				enableOffloadCmd = true;
-			};
-			intelBusId = "PCI:0:2:0";
-			nvidiaBusId = "PCI:1:0:0";
-		};
-	};
-
 	environment.sessionVariables = {
 		EDITOR = "nvim";
 		VISUAL = "nvim";
@@ -94,42 +68,6 @@
 		XDG_SESSION_TYPE = "wayland";
 		SWAY_UNSUPPORTED_GPU = "1";
 		WLR_NO_HARDWARE_CURSORS = "1";
-
-		__GLX_VENDOR_LIBRARY_NAME = "nvidia";
-		GBM_BACKEND = "nvidia-drm";
-	};
-
-	environment.etc."issue".text = builtins.concatStringsSep "\n" [
-		"Welcome to NixOS ${config.system.nixos.version} (\\m) - \\l"
-		"Kernel version \\r"
-		"Default specialization" "" ""
-	];
-
-	specialisation."mobile-mode".configuration = {
-		environment.etc."issue".text = lib.mkForce (builtins.concatStringsSep "\n" [
-			"Welcome to NixOS ${config.system.nixos.version} (\\m) - \\l"
-			"Kernel version \\r"
-			"Mobile-mode specialization" "" ""
-		]);
-
-		environment.sessionVariables.NIXOS_MOBILE_MODE = "1";
-		
-		system.nixos.tags = ["mobile-mode"];
-		services.xserver.videoDrivers = ["modesetting"];
-		hardware.nvidia.nvidiaSettings = lib.mkForce false;
-		boot.blacklistedKernelModules = ["nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "nouveau"];
-
-		services.udev.extraRules = ''
-			ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{remove}="1"
-			ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c8000", ATTR{remove}="1"
-			ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", ATTR{remove}="1"
-			ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", ATTR{remove}="1"
-		'';
-
-		environment.sessionVariables = {
-			__GLX_VENDOR_LIBRARY_NAME = lib.mkForce null;
-			GBM_BACKEND = lib.mkForce null;
-		};
 	};
 
 	users.groups.keyd = {};
@@ -387,8 +325,8 @@
 
 	programs.mtr.enable = true;
 	programs.gnupg.agent = {
-	  enable = true;
-	  enableSSHSupport = true;
+		enable = true;
+		enableSSHSupport = true;
 	};
 
 	virtualisation.libvirtd = {

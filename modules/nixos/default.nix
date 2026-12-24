@@ -4,5 +4,6 @@ in
 {
   imports = [
     (mod "nix-meta")
+    (mod "graphics")
   ];
 }
