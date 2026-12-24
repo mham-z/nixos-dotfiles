@@ -16,10 +16,10 @@
 		WLR_NO_HARDWARE_CURSORS = "1";
 	};
 
-	users.groups.keyd = {};
+	
 	users.users.hamza = {
 		isNormalUser = true;
-		extraGroups = ["wheel" "video" "input" "keyd" "libvirtd"];
+		extraGroups = ["wheel" "video" "input" "libvirtd"];
 		packages = with pkgs; [
 			tree
 		];
@@ -93,17 +93,6 @@
 		pulse.enable = true;
 	};
 
-	services.keyd = {
-		enable = true;
-		keyboards = {
-			default = {
-				ids = ["*"];
-				settings.main.capslock = "layer(meta)";
-			};
-		};
-	};
-	systemd.services.keyd.serviceConfig.CapabilityBoundingSet = ["CAP_SETGID"];
-
 	hardware.opentabletdriver.enable = true;
 	hardware.opentabletdriver.daemon.enable = true;
 
@@ -111,7 +100,6 @@
 		wget
 		lm_sensors
 		pciutils
-		keyd
 		powertop
 		wlock
 		tuigreet
