@@ -40,23 +40,6 @@
 			[127      74      32767]
 		];
 	};
-	
-	systemd.oomd = {
-		enable = true;
-		enableRootSlice = true;
-		enableSystemSlice = true;
-		enableUserSlices = true;
-	};
-
-	zramSwap = {
-		enable = true;
-		memoryPercent = 50;
-	};
-
-	swapDevices = [{
-		device = "/swapfile";
-		size = 16 * 1024;
-	}];
 
 	environment.sessionVariables = {
 		EDITOR = "nvim";
