@@ -1,0 +1,8 @@
+include = /home/hamza/.config/tofi/colors/nord-green
+include = /home/hamza/.config/tofi/font
+include = /home/hamza/.config/tofi/templates/centerfloat
+
+prompt-text = "Clipboard history: "
+
+matching-algorithm = fuzzy
+require-match = true

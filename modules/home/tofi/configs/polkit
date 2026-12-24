@@ -1,0 +1,11 @@
+include = /home/hamza/.config/tofi/colors/nord-polkit
+include = /home/hamza/.config/tofi/font
+include = /home/hamza/.config/tofi/templates/middlebar
+
+prompt-text = "Password: "
+
+require-match = false
+hide-input = true
+hidden-character = "•"
+
+multi-instance = true

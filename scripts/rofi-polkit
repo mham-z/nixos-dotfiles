@@ -31,7 +31,7 @@ else
 
             response="$(printf '' | tofi \
                 --prompt-text "${full_prompt} " \
-                 -c ~/dotfiles/modules/tofi/configs/polkit)"
+                 -c ~/.config/tofi/configs/polkit)"
 
             if test -z "$response"
             then echo '{"action":"cancel"}'

@@ -66,18 +66,7 @@
 	];
 	fonts.fontconfig.enable = true;
 
-	imports = [
-		./modules/sway/sway.nix
-		./modules/waybar/waybar.nix
-		./modules/tofi/tofi.nix
-		./modules/mako/mako.nix
-		./modules/fastfetch/fastfetch.nix
-		./modules/foot/foot.nix
-		./modules/nixcord/nixcord.nix
-		./modules/neovim/neovim.nix
-		./modules/xwl-icewm/xwl-icewm.nix
-		./modules/autostart.nix
-	];
+	imports = [./modules/home];
 	
 	home.activation.regenerateSycoca = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
 		run ${pkgs.kdePackages.kservice}/bin/kbuildsycoca6 --noincremental

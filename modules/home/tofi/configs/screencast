@@ -1,0 +1,10 @@
+include = /home/hamza/.config/tofi/colors/nord-purple
+include = /home/hamza/.config/tofi/font
+include = /home/hamza/.config/tofi/templates/centerfloat
+
+width = 700
+
+prompt-text = "Choose what to screencast: "
+
+matching-algorithm = fuzzy
+require-match = true

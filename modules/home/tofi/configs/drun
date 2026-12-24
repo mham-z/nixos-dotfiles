@@ -1,6 +1,6 @@
-include = ../colors/nord
+include = /home/hamza/.config/tofi/colors/nord
 include = /home/hamza/.config/tofi/direct-font
-include = ../templates/middlebar
+include = /home/hamza/.config/tofi/templates/middlebar
 
 prompt-text = "Applications: "
 
