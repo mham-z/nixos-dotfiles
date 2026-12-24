@@ -1,0 +1,8 @@
+let
+  mod = name: ./. + "/${name}/${name}.nix";
+in
+{
+  imports = [
+    (mod "nix-meta")
+  ];
+}

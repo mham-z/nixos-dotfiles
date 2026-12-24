@@ -1,20 +1,8 @@
 {config, lib, pkgs, ...}: {
-	nix.settings = {
-		experimental-features = [ "nix-command" "flakes" "dynamic-derivations" ];
-		auto-optimise-store = true;
-	};
-
-	nix.gc = {
-		automatic = true;
-		dates = "weekly";
-		options = "--delete-older-than 30d";
-	};
-
-	documentation.enable = false;
-	documentation.nixos.enable = false;
-	documentation.man.enable = false;
-
-	imports = [./hardware-configuration.nix];
+	imports = [
+		./hardware-configuration.nix 
+		./modules/nixos
+	];
 
 	boot.loader.systemd-boot.enable = true;
 	boot.loader.efi.canTouchEfiVariables = true;
@@ -97,8 +85,6 @@
 	};
 
 	environment.sessionVariables = {
-		NIXPKGS_ALLOW_UNFREE = "1";
-
 		EDITOR = "nvim";
 		VISUAL = "nvim";
 		PAGER = "less";
