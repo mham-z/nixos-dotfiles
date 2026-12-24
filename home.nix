@@ -17,6 +17,8 @@
 		alarm-clock-applet
 		pastel
 		nomacs
+		dragon-drop
+		btop
 
 		kdePackages.dolphin
 		kdePackages.dolphin-plugins
