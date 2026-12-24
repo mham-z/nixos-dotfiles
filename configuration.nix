@@ -122,8 +122,6 @@
 		hidapi
 		antimicrox
 
-		podman-compose
-
 		(pkgs.writeScriptBin "default-mode" ''
 		#!/bin/sh
 		if [ "$(id -u)" -ne 0 ]; then
@@ -263,28 +261,12 @@
 		enableSSHSupport = true;
 	};
 
-	virtualisation.libvirtd = {
-		enable = true;
-		qemu.vhostUserPackages = with pkgs; [virtiofsd];
-	};
-	programs.virt-manager.enable = true;
-
-	virtualisation.waydroid = {
-		enable = true;
-		package = pkgs.waydroid-nftables;
-	};
-
 	programs.tmux.enable = true;
 	programs.screen.enable = true;
 	
 	programs.kdeconnect.enable = true;
 
 	programs.nix-ld.enable = true;
-
-	virtualisation.podman = {
-		enable = true;
-		defaultNetwork.settings.dns_enabled = true;
-	};
 
 	system.stateVersion = "26.05"; # DO NOT CHANGE
 }

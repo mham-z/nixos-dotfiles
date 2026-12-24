@@ -12,5 +12,6 @@ in
     
     (mod "thinkfan")
     (mod "keyd")
+    (mod "virtualization")
   ];
 }
