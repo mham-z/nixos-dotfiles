@@ -12,10 +12,7 @@
 	boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_12;
 	boot.kernel.sysctl."kernel.sysrq" = 502;
 
-	networking.networkmanager.enable = true;
-	time.timeZone = "Asia/Karachi";
-	hardware.bluetooth.enable = true;
-	hardware.bluetooth.powerOnBoot = true;
+
 
 	environment.sessionVariables = {
 		EDITOR = "nvim";

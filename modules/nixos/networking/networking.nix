@@ -1,25 +1,29 @@
 {config, ...}: {
+	networking.networkmanager.enable = true;
+	networking.nftables.enable = true;
+
+	networking.firewall = {
+		allowedTCPPorts = [5900];
+		allowedUDPPorts = [config.services.tailscale.port];
+		trustedInterfaces = [
+			"virbr0"
+			"podman0"
+			config.services.tailscale.interfaceName
+		];
+		checkReversePath = "loose";
+	};
+	services.resolved.enable = true;
+	systemd.network.wait-online.enable = false; 
+	boot.initrd.systemd.network.wait-online.enable = false;
+
+	time.timeZone = "Asia/Karachi";
+
 	services.openssh.enable = true;
 	services.openssh.openFirewall = true; 
 
 	services.tailscale.enable = true;
-	systemd.services.tailscaled.serviceConfig.Environment = [ 
-		"TS_DEBUG_FIREWALL_MODE=nftables" 
-	];
-
-	networking.nftables.enable = true;
-	networking.firewall.allowedTCPPorts = [5900];
-	networking.firewall.allowedUDPPorts = [config.services.tailscale.port];
-	networking.firewall.trustedInterfaces = [
-		"virbr0"
-		"podman0"
-		config.services.tailscale.interfaceName
-	];
-	networking.firewall.checkReversePath = "loose";
-
-	systemd.network.wait-online.enable = false; 
-	boot.initrd.systemd.network.wait-online.enable = false;
-
 	services.mullvad-vpn.enable = true;
-	services.resolved.enable = true;
+
+	hardware.bluetooth.enable = true;
+	hardware.bluetooth.powerOnBoot = true;
 }
