@@ -18,4 +18,6 @@
 		enable = true;
 		package = pkgs.waydroid-nftables;
 	};
+
+	users.users.hamza.extraGroups = ["libvirtd"];
 }

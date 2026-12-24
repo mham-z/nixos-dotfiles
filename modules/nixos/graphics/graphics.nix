@@ -38,4 +38,37 @@
 			ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", ATTR{remove}="1"
 		'';
 	};
+
+	environment.systemPackages = [(pkgs.writeScriptBin "default-mode" ''
+		#!/bin/sh
+		if [ "$(id -u)" -ne 0 ]; then
+			exec sudo "$0" "$@"
+		fi
+	
+		modprobe think-lmi
+		echo "DiscreteGfx" > /sys/class/firmware-attributes/thinklmi/attributes/GraphicsDevice/current_value
+		
+		echo "Discrete mode active. Rebooting in 3s... (<C-c> to cancel)"
+		sleep 3
+
+		TARGET_ENTRY=$(bootctl list | grep -o 'nixos-generation-[0-9]*.conf' | head -n1)
+		systemctl reboot --boot-loader-entry="$TARGET_ENTRY"
+		'')
+
+		(pkgs.writeScriptBin "mobile-mode" ''
+		#!/bin/sh
+		if [ "$(id -u)" -ne 0 ]; then
+			exec sudo "$0" "$@"
+		fi
+
+		modprobe think-lmi
+		echo "SwitchableGfx" > /sys/class/firmware-attributes/thinklmi/attributes/GraphicsDevice/current_value
+		
+		echo "Mobile mode active. Rebooting in 3s... (<C-c> to cancel)"
+		sleep 3
+
+		TARGET_ENTRY=$(bootctl list | grep -o 'nixos-generation-.*-mobile-mode.conf' | head -n1)
+		systemctl reboot --boot-loader-entry="$TARGET_ENTRY"
+		'')
+	];
 }

@@ -1,4 +1,4 @@
-{config, ...}: {
+{config, pkgs, ...}: {
 	networking.networkmanager.enable = true;
 	networking.nftables.enable = true;
 
@@ -19,11 +19,18 @@
 	time.timeZone = "Asia/Karachi";
 
 	services.openssh.enable = true;
-	services.openssh.openFirewall = true; 
+	services.openssh.openFirewall = true;
+
+	programs.mtr.enable = true;
 
 	services.tailscale.enable = true;
 	services.mullvad-vpn.enable = true;
 
 	hardware.bluetooth.enable = true;
 	hardware.bluetooth.powerOnBoot = true;
+
+	environment.systemPackages = with pkgs; [
+		wget
+		dnsmasq
+	];
 }
