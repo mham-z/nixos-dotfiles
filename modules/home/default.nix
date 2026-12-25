@@ -7,6 +7,7 @@ in
 		(mod "waybar")
 		(mod "mako")
 		(mod "autostart")
+		(mod "theming")
 
 		(mod "foot")
 		(mod "tofi")
