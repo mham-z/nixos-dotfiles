@@ -19,13 +19,6 @@
 		dragon-drop
 		btop
 
-		kdePackages.dolphin
-		kdePackages.dolphin-plugins
-		kdePackages.baloo
-		kdePackages.kservice
-		kdePackages.kde-cli-tools
-		kdePackages.kio-extras
-
 		wineWow64Packages.stable
 		winetricks
 
@@ -60,10 +53,6 @@
 	];
 
 	imports = [./modules/home];
-	
-	home.activation.regenerateSycoca = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-		run ${pkgs.kdePackages.kservice}/bin/kbuildsycoca6 --noincremental
-	'';
 
 	services.flameshot = {
 		enable = true;
@@ -94,10 +83,7 @@
 		nix-output-monitor.enable = true;
 	};
 
-
-	
 	xdg.enable = true;
-
 
 	xdg.userDirs = {
 		enable = true;

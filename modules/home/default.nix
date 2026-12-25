@@ -17,5 +17,6 @@ in
 
 		(mod "nixcord")
 		(mod "git")
+		(mod "dolphin")
 	];
 }
