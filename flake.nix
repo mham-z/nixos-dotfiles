@@ -8,6 +8,8 @@
 
 		nixcord.url = "github:4evy/nixcord";
 
+		nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+
 		home-manager.url = "github:nix-community/home-manager/release-26.05";
 		home-manager.inputs.nixpkgs.follows = "nixpkgs";
 	};

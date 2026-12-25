@@ -17,6 +17,7 @@ in
 
 		(mod "sway")
 		(mod "apps")
+		(mod "flatpak")
 		(mod "services")
 		(mod "fonts")
 		(mod "steam")

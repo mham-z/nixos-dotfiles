@@ -10,6 +10,4 @@
 		isNormalUser = true;
 		extraGroups = ["wheel" "video" "input"];
 	};
-
-	services.flatpak.enable = true;
 }
