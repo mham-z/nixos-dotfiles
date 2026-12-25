@@ -10,6 +10,7 @@ in
     (mod "memory")
     (mod "networking")
     
+    (mod "shell")
     (mod "thinkfan")
     (mod "keyd")
     (mod "virtualization")
