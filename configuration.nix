@@ -3,15 +3,6 @@
 		./hardware-configuration.nix 
 		./modules/nixos
 	];
-
-	environment.sessionVariables = {
-		XDG_SESSION_DESKTOP = "sway";
-		XDG_CURRENT_DESKTOP = "sway";
-		XDG_SESSION_TYPE = "wayland";
-		SWAY_UNSUPPORTED_GPU = "1";
-		WLR_NO_HARDWARE_CURSORS = "1";
-	};
-
 	
 	users.users.hamza = {
 		isNormalUser = true;

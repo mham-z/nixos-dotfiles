@@ -146,12 +146,21 @@
 
 	home.sessionVariables = {
 		TERMINAL = "foot";
+		
 		GDK_CORE_DEVICE_EVENTS = "1";
 		GTK_USE_PORTAL = "1";
+		
 		QT_QPA_PLATFORMTHEME = "kvantum";
 		QT_STYLE_OVERRIDE = "kvantum";
 		QT_QPA_PLATFORM = "wayland;xcb";
-		XDG_MENU_PREFIX = "plasma-"; 
+		
+		XDG_SESSION_DESKTOP = "sway";
+		XDG_CURRENT_DESKTOP = "sway";
+		XDG_SESSION_TYPE = "wayland";
+		XDG_MENU_PREFIX = "plasma-";
+		
+		SWAY_UNSUPPORTED_GPU = "1";
+		WLR_NO_HARDWARE_CURSORS = "1";
 	};
 
 	qt = {
