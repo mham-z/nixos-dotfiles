@@ -1,18 +1,20 @@
 let
-  mod = name: ./. + "/${name}/${name}.nix";
+	mod = name: ./. + "/${name}/${name}.nix";
 in
 {
-  imports = [
-    (mod "nix-meta")
+	imports = [
+		(mod "nix-meta")
 
-    (mod "boot")
-    (mod "graphics")
-    (mod "memory")
-    (mod "networking")
-    
-    (mod "shell")
-    (mod "thinkfan")
-    (mod "keyd")
-    (mod "virtualization")
-  ];
+		(mod "boot")
+		(mod "graphics")
+		(mod "memory")
+		(mod "networking")
+		
+		(mod "shell")
+		(mod "thinkfan")
+		(mod "keyd")
+		(mod "virtualization")
+
+		(mod "steam")
+	];
 }
