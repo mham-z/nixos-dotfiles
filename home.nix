@@ -1,93 +1,16 @@
-{pkgs, lib, ...}: {
+{pkgs, ...}: {
 	home.stateVersion = "26.05";
-
-	home.packages = with pkgs; [
-		home-manager
-
-		cava
-		cmd-polkit
-		udiskie
-		wlsunset
-		wl-clipboard
-		wayvnc
-		scrcpy
-		ripgrep
-		fd
-		alarm-clock-applet
-		pastel
-		nomacs
-		dragon-drop
-		btop
-
-		wineWow64Packages.stable
-		winetricks
-
-		thunderbird
-		bluetui
-		aseprite
-		krita
-		inkscape
-		blender
-		vlc
-		peazip
-
-		prismlauncher
-		heroic
-
-		xournalpp
-		obsidian
-		texstudio
-		libreoffice-still
-		(texlive.combine {
-			inherit (texlive) scheme-medium standalone scontents;
-		})
-
-		vscodium
-		lua-language-server
-		luau-lsp
-		rojo
-		nil
-		clang-tools
-		basedpyright
-		texlab
-	];
 
 	imports = [./modules/home];
 
-	services.flameshot = {
+	home.packages = [pkgs.home-manager];
+
+	xdg = {
 		enable = true;
-		settings = {
-			General = {
-				savePath = "/home/hamza/Pictures/Flameshot";
-				disabledTrayIcon = false;
-				showStartupLaunchMessage = false;
-				saveAsFileExtension = ".png";
-				showDesktopNotification = true;
-				useGrimAdapter = true;
-				disabledGrimWarning = true;
-			};
+		userDirs = {
+			enable = true;
+			createDirectories = true;
 		};
-	};
-
-	services.cliphist.enable = true;
-
-	services.udiskie = {
-		enable = true;
-		automount = true;
-		tray = "always";
-	};
-
-	programs.nix-your-shell = {
-		enable = true;
-		enableZshIntegration = true;
-		nix-output-monitor.enable = true;
-	};
-
-	xdg.enable = true;
-
-	xdg.userDirs = {
-		enable = true;
-		createDirectories = true;
 	};
 
 	home.sessionVariables = {

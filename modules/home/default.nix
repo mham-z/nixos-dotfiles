@@ -8,7 +8,9 @@ in
 		(mod "mako")
 		(mod "autostart")
 		(mod "theming")
-		
+
+		(mod "apps")
+		(mod "services")
 		(mod "foot")
 		(mod "tofi")
 		(mod "fastfetch")

@@ -1,4 +1,11 @@
 {pkgs, lib, ...}: {
+	home.packages = with pkgs; [
+		cmd-polkit
+		wlsunset
+		wl-clipboard
+		wayvnc
+	];
+
 	wayland.windowManager.sway = {
 		enable = true;
 		package = pkgs.sway;

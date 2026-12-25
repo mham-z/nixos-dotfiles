@@ -1,5 +1,9 @@
-{...}: {
-  programs.waybar = {
+{pkgs, ...}: {
+	home.packages = with pkgs; [
+		cava
+	];
+
+	programs.waybar = {
 		enable = true;
 		systemd = {
 			enable = true;
