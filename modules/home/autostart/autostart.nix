@@ -20,16 +20,16 @@ in {
 	systemd.user.services = {
 		wlsunset    = mkAutostart true  "wlsunset"              "wlsunset -l 25 -L 67";
 		footserver  = mkAutostart true  "Foot Server"           "foot --server";
-		alarm-clock = mkAutostart true  "alarm-clock"           "alarm-clock-applet --hidden";
-		budslink    = mkAutostart true  "BudsLink"              "flatpak run io.github.maniacx.BudsLink --gapplication-service";
 
 		zen         = mkAutostart false "Zen Browser"           "flatpak run app.zen_browser.zen";
 		vesktop     = mkAutostart false "Equibop"               "equibop";
 		zapzap      = mkAutostart false "ZapZap"                "flatpak run com.rtosta.zapzap";
 		thunderbird = mkAutostart false "Thunderbird"           "thunderbird";
+		alarm-clock = mkAutostart false  "alarm-clock"           "sleep 10; alarm-clock-applet --hidden";
+		budslink    = mkAutostart false  "BudsLink"              "flatpak run io.github.maniacx.BudsLink --gapplication-service";
 		kdeconnectd = mkAutostart false "KDE Connect Daemon"    "kdeconnectd";
 		kdeconnecti = mkAutostart false "KDE Connect Indicator" "kdeconnect-indicator";
-		antimicrox  = mkAutostart false "AntiMicroX"            "antimicrox --tray";
+		# antimicrox  = mkAutostart false "AntiMicroX"            "antimicrox --tray";
 		steam       = mkAutostart false "Steam"                 "steam -silent";
 	};
 }
