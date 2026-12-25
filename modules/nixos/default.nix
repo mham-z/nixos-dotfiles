@@ -15,6 +15,10 @@ in
 		(mod "keyd")
 		(mod "virtualization")
 
+		(mod "sway")
+		(mod "apps")
+		(mod "services")
+		(mod "fonts")
 		(mod "steam")
 	];
 }
