@@ -37,4 +37,8 @@ in {
 	];
 
 	xdg.configFile = stowEntries // fontEntry;
+
+	home.activation.clearTofiDrunCache = lib.hm.dag.entryAfter ["linkGeneration"] ''
+		run rm -f "''${XDG_CACHE_HOME:-$HOME/.cache}/tofi-drun"
+	'';
 }
