@@ -5,7 +5,6 @@
 		home-manager
 
 		cava
-		gh
 		cmd-polkit
 		udiskie
 		wlsunset
@@ -87,15 +86,6 @@
 		enable = true;
 		automount = true;
 		tray = "always";
-	};
-
-	programs.git = {
-		enable = true;
-		settings.user = {
-			name = "Hamza";
-			email = "82454201+mham-z@users.noreply.github.com";
-		};
-		settings.credential.helper = "${pkgs.gh}/bin/gh auth git-credential";
 	};
 
 	programs.nix-your-shell = {

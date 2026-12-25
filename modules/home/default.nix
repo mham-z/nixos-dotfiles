@@ -8,7 +8,7 @@ in
 		(mod "mako")
 		(mod "autostart")
 		(mod "theming")
-
+		
 		(mod "foot")
 		(mod "tofi")
 		(mod "fastfetch")
@@ -16,5 +16,6 @@ in
 		(mod "xwl-icewm")
 
 		(mod "nixcord")
+		(mod "git")
 	];
 }
