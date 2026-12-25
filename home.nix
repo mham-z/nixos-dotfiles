@@ -59,7 +59,6 @@
 		basedpyright
 		texlab
 	];
-	fonts.fontconfig.enable = true;
 
 	imports = [./modules/home];
 	
@@ -108,32 +107,15 @@
 
 	
 	xdg.enable = true;
-	xdg.terminal-exec = {
-		enable = true;
-		settings = {
-			default = ["foot.desktop"];
-		};
-	};
 
-	 xdg.userDirs = {
+
+	xdg.userDirs = {
 		enable = true;
 		createDirectories = true;
 	};
 
 	home.sessionVariables = {
-		TERMINAL = "foot";
-		
 		GDK_CORE_DEVICE_EVENTS = "1";
 		GTK_USE_PORTAL = "1";
-		
-		QT_QPA_PLATFORM = "wayland;xcb";
-		
-		XDG_SESSION_DESKTOP = "sway";
-		XDG_CURRENT_DESKTOP = "sway";
-		XDG_SESSION_TYPE = "wayland";
-		XDG_MENU_PREFIX = "plasma-";
-		
-		SWAY_UNSUPPORTED_GPU = "1";
-		WLR_NO_HARDWARE_CURSORS = "1";
 	};
 }

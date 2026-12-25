@@ -1,4 +1,15 @@
 {...}: {
+	home.sessionVariables = {
+		TERMINAL = "foot";
+	};
+
+	xdg.terminal-exec = {
+		enable = true;
+		settings = {
+			default = ["foot.desktop"];
+		};
+	};
+
 	programs.foot = {
 		enable = true;
 

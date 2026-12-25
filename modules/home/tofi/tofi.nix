@@ -22,6 +22,8 @@ let
 	};
 
 in {
+	fonts.fontconfig.enable = true;
+
 	home.packages = [
 		(pkgs.tofi.overrideAttrs (oldAttrs: rec {
 			version = "unstable";

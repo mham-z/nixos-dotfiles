@@ -12,4 +12,14 @@
 			recursive = true;
 		};
 	};
+
+	home.sessionVariables = {
+		SWAY_UNSUPPORTED_GPU = "1";
+		WLR_NO_HARDWARE_CURSORS = "1";
+		XDG_SESSION_DESKTOP = "sway";
+		XDG_CURRENT_DESKTOP = "sway";
+		XDG_SESSION_TYPE = "wayland";
+		XDG_MENU_PREFIX = "plasma-";
+		QT_QPA_PLATFORM = "wayland;xcb";
+	};
 }
