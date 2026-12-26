@@ -6,4 +6,6 @@
 
 	boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_12;
 	boot.kernel.sysctl."kernel.sysrq" = 502;
+
+	boot.initrd.availableKernelModules = ["uas"];
 }
